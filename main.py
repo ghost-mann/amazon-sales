@@ -28,6 +28,7 @@ df['rating_count'] = df['rating_count'].str.replace(',','')
 df.dropna(subset=['discounted_price', 'actual_price', 'discount_percentage', 'rating_count'])
 
 
-engine = create_engine(f'postgresql://{db_user}:{db_password}@{db_hostname}:/defaultdb?sslmode=require')
+engine = create_engine(f'postgresql://{db_user}:{db_password}@{db_hostname}:{db_port}/defaultdb?sslmode=require')
 df.to_sql('amazon_products',engine, if_exists='replace', index=False)
 
+print(df.head())
